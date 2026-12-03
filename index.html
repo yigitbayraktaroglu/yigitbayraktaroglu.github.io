@@ -1,303 +1,289 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <title>Yigit Bayraktaroglu | Software Developer</title>
     <meta name="description" content="CV and portfolio of Yigit Bayraktaroglu, Software Developer and MSc student at TU Wien.">
     <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/styles/base.css">
+    <link rel="stylesheet" href="assets/styles/portfolio.css">
+    <link rel="stylesheet" href="assets/styles/career.css">
+    <script defer src="assets/scripts/navigation.js"></script>
+    <script defer src="assets/scripts/page.js"></script>
+    <script defer src="assets/scripts/gantt.js"></script>
 </head>
 <body>
-    <div class="page-shell">
-        <header class="hero">
-            <div class="hero-background"></div>
-            <div class="container hero-grid">
-                <div class="hero-copy reveal">
-                    <p class="eyebrow">Software Developer | MSc Student at TU Wien</p>
+    <div class="reading-progress" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <div class="container">
+            <button class="section-menu-toggle" type="button" aria-controls="section-links" aria-expanded="false" hidden>Sections</button>
+            <nav class="section-nav" id="section-links" aria-label="Portfolio sections">
+                <a href="#summary">Summary</a>
+                <a href="#experience">Experience &amp; Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#languages-certificates">Languages &amp; certificates</a>
+                <a href="#projects">Projects</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <div class="hero">
+            <div class="container hero-inner">
+                <div>
                     <h1>Yigit Bayraktaroglu</h1>
-                    <p class="hero-summary">
-                        Software Developer and MSc student in Software Engineering & Internet Computing at TU Wien, with experience in full-stack development, backend systems, and digital banking solutions.
-                    </p>
+                    <p class="hero-role">Software Developer and MSc student at TU Wien</p>
                     <div class="hero-actions">
-                        <a class="button button-primary" href="mailto:yigitbayraktaroglu02@gmail.com">
-                            <i class="fas fa-envelope"></i>
-                            Email
-                        </a>
-                        <a class="button button-secondary" href="https://github.com/yigitbayraktaroglu" target="_blank" rel="noreferrer">
-                            <i class="fab fa-github"></i>
-                            GitHub
-                        </a>
-                        <a class="button button-secondary" href="https://www.linkedin.com/in/yigit-bayraktaroglu/" target="_blank" rel="noreferrer">
-                            <i class="fab fa-linkedin"></i>
-                            LinkedIn
-                        </a>
-                    </div>
-                    <div class="contact-strip">
-                        <span><i class="fas fa-location-dot"></i> Vienna, Austria</span>
-                        <span><i class="fas fa-at"></i> yigitbayraktaroglu02@gmail.com</span>
+                        <a class="button button-primary" href="mailto:yigitbayraktaroglu02@gmail.com">Email me</a>
+                        <a class="button button-link" href="https://github.com/yigitbayraktaroglu" target="_blank" rel="noreferrer">GitHub</a>
+                        <a class="button button-link" href="https://www.linkedin.com/in/yigit-bayraktaroglu/" target="_blank" rel="noreferrer">LinkedIn</a>
                     </div>
                 </div>
-                <aside class="hero-card reveal">
-                    <div class="hero-card-row">
-                        <span class="hero-card-label">Focus</span>
-                        <strong>Full-stack, backend, digital banking</strong>
-                    </div>
-                    <div class="hero-card-row">
-                        <span class="hero-card-label">Education</span>
-                        <strong>TU Wien + Marmara University</strong>
-                    </div>
-                    <div class="hero-card-row">
-                        <span class="hero-card-label">Languages</span>
-                        <strong>English C1, Turkish native</strong>
-                    </div>
-                    <div class="hero-card-row">
-                        <span class="hero-card-label">Current stack</span>
-                        <strong>.NET, React, Next.js, SQL, MongoDB</strong>
-                    </div>
-                </aside>
-            </div>
-        </header>
 
-        <main>
-            <section class="section section-muted" id="summary">
-                <div class="container narrow reveal">
-                    <h2>Summary</h2>
-                    <p>
-                        Software Developer and MSc student in Software Engineering & Internet Computing at TU Wien, with experience in full-stack development, backend systems, and digital banking solutions. Most recently worked at AlBarakaTech Global, developing the Albaraka Turk Bank Internet Branch using ASP.NET Web Forms. Previous experience includes e-commerce and CRM development with .NET, React, Next.js, SQL, and MongoDB. Holds a BSc in Computer Engineering from Marmara University.
-                    </p>
-                </div>
-            </section>
-
-            <section class="section" id="experience">
-                <div class="container reveal">
-                    <div class="section-heading">
-                        <h2>Experience</h2>
-                        <p>Hands-on roles across banking, e-commerce, and product development.</p>
-                    </div>
-                    <div class="timeline">
-                        <article class="timeline-item">
-                            <div class="timeline-marker"></div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <div>
-                                        <p class="card-kicker">AlBarakaTech Global</p>
-                                        <h3>Software Developer</h3>
-                                    </div>
-                                    <span class="date-pill">November 2024 - August 2026</span>
-                                </div>
-                                <ul class="detail-list">
-                                    <li>Developed the Albaraka Turk Bank Internet Branch as a full-stack developer using ASP.NET Web Forms.</li>
-                                    <li>Contributed to Channel Banking Solutions Department projects focused on digital banking and customer-facing financial services.</li>
-                                    <li>Worked with Agile practices, Azure DevOps, and SonarQube to support maintainable software delivery.</li>
-                                </ul>
-                            </div>
-                        </article>
-
-                        <article class="timeline-item">
-                            <div class="timeline-marker"></div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <div>
-                                        <p class="card-kicker">Mobitek Marketing Group</p>
-                                        <h3>Software Developer / Software Development Associate / Software Development Intern</h3>
-                                    </div>
-                                    <span class="date-pill">July 2023 - October 2024</span>
-                                </div>
-                                <ul class="detail-list">
-                                    <li>Developed backend systems for e-commerce platforms using NopCommerce architecture and .NET server-side logic.</li>
-                                    <li>Built and maintained CRM and front-end features using React, Next.js, MongoDB, and SQL.</li>
-                                    <li>Progressed from intern to associate and software developer roles across one year and six months.</li>
-                                </ul>
-                            </div>
-                        </article>
-
-                        <article class="timeline-item">
-                            <div class="timeline-marker"></div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <div>
-                                        <p class="card-kicker">Marmara University Young Engineers Club</p>
-                                        <h3>Member of the Board of Directors</h3>
-                                    </div>
-                                    <span class="date-pill">May 2022 - May 2023</span>
-                                </div>
-                                <ul class="detail-list">
-                                    <li>Organized career days and coordinated social events to support student engagement and professional networking.</li>
-                                </ul>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section section-muted" id="education">
-                <div class="container reveal">
-                    <div class="section-heading">
-                        <h2>Education</h2>
-                        <p>Formal training in software engineering and computer engineering.</p>
-                    </div>
-                    <div class="grid grid-2 education-list">
-                        <article class="card education-card">
-                            <p class="card-kicker">Technische Universitat Wien</p>
-                            <h3>Master of Science in Software Engineering & Internet Computing</h3>
-                            <p class="muted">October 2026 - Present</p>
-                        </article>
-                        <article class="card education-card">
-                            <p class="card-kicker">Marmara University</p>
-                            <h3>Bachelor of Science in Computer Engineering</h3>
-                            <p class="muted">2020 - 2024 | GPA: 2.9/4.0</p>
-                        </article>
-                        <article class="card education-card">
-                            <p class="card-kicker">Evrensel Matematik Koyu Private Science High School</p>
-                            <h3>High School Diploma</h3>
-                            <p class="muted">2019 - 2020 | Graduated as Valedictorian</p>
-                        </article>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section" id="skills">
-                <div class="container reveal">
-                    <div class="section-heading">
-                        <h2>Skills</h2>
-                        <p>A practical stack spanning backend, frontend, and delivery tooling.</p>
-                    </div>
-                    <div class="skill-groups grid grid-3">
-                        <article class="card skill-card">
-                            <h3>Programming & Backend</h3>
-                            <div class="tag-list">
-                                <span>.NET</span>
-                                <span>ASP.NET Web Forms</span>
-                                <span>Java</span>
-                                <span>Python</span>
-                                <span>SQL</span>
-                                <span>MongoDB</span>
-                            </div>
-                        </article>
-                        <article class="card skill-card">
-                            <h3>Frontend & Mobile</h3>
-                            <div class="tag-list">
-                                <span>JavaScript</span>
-                                <span>React</span>
-                                <span>Next.js</span>
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>Swift</span>
-                            </div>
-                        </article>
-                        <article class="card skill-card">
-                            <h3>Tools & Practices</h3>
-                            <div class="tag-list">
-                                <span>Git</span>
-                                <span>Docker</span>
-                                <span>Azure DevOps</span>
-                                <span>SonarQube</span>
-                                <span>Agile</span>
-                                <span>Scrum</span>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section section-muted" id="languages-certificates">
-                <div class="container reveal split-layout">
+                <dl class="profile-details">
                     <div>
-                        <div class="section-heading left-aligned">
-                            <h2>Languages</h2>
-                            <p>Communication and working-language profile.</p>
-                        </div>
-                        <div class="stacked-list">
-                            <div class="card stack-row">
-                                <strong>English</strong>
-                                <span>C1 | IELTS Academic 7.0 | April 2025</span>
-                            </div>
-                            <div class="card stack-row">
-                                <strong>Turkish</strong>
-                                <span>Native</span>
-                            </div>
-                        </div>
+                        <dt>Location</dt>
+                        <dd>Vienna, Austria</dd>
                     </div>
                     <div>
-                        <div class="section-heading left-aligned">
-                            <h2>Courses & Certificates</h2>
-                            <p>Recent training and competition results.</p>
-                        </div>
-                        <div class="stacked-list">
-                            <div class="card stack-row">
-                                <strong>The Banks Association of Turkey</strong>
-                                <span>Agile Scrum Training, March 2025</span>
-                            </div>
-                            <div class="card stack-row">
-                                <strong>Patika.dev</strong>
-                                <span>NewMind AI Fullstack Bootcamp, October 2024 - December 2024</span>
-                            </div>
-                            <div class="card stack-row">
-                                <strong>Global AI</strong>
-                                <span>Akbank Python Bootcamp, February 2024</span>
-                            </div>
-                            <div class="card stack-row">
-                                <strong>Patika.dev</strong>
-                                <span>Akbank .NET Bootcamp, December 2023 - January 2024</span>
-                            </div>
-                            <div class="card stack-row">
-                                <strong>Unilever ITopia</strong>
-                                <span>First place in the case analysis competition</span>
-                            </div>
-                            <div class="card stack-row">
-                                <strong>BTK Academy</strong>
-                                <span>Git, GitHub, Docker certified courses</span>
-                            </div>
-                        </div>
+                        <dt>Focus</dt>
+                        <dd>Full-stack development, backend systems, digital banking</dd>
                     </div>
-                </div>
-            </section>
-
-            <section class="section" id="projects">
-                <div class="container reveal">
-                    <div class="section-heading">
-                        <h2>Projects</h2>
-                        <p>Academic and applied work across computer vision, regression, and text classification.</p>
+                    <div>
+                        <dt>Current stack</dt>
+                        <dd>.NET, React, Next.js, SQL, MongoDB</dd>
                     </div>
-                    <div class="grid grid-2 grid-4-up">
-                        <a class="card project-card" href="https://github.com/yigitbayraktaroglu/FootballAnalysis" target="_blank" rel="noreferrer">
-                            <div class="project-icon"><i class="fab fa-github"></i></div>
-                            <h3>Bachelor Thesis: Football Match Analysis</h3>
-                            <p>Deep learning-based football video analysis system using YOLOv5, K-Means clustering, ball interpolation, and camera motion estimation.</p>
-                        </a>
-                        <article class="card project-card">
-                            <div class="project-icon"><i class="fas fa-chart-line"></i></div>
-                            <h3>Traffic Index Prediction using Machine Learning</h3>
-                            <p>Built a traffic congestion prediction model for Istanbul using weather and traffic data, with Gradient Boosting reaching the best MAE of about 3.50.</p>
-                        </article>
-                        <article class="card project-card">
-                            <div class="project-icon"><i class="fas fa-traffic-light"></i></div>
-                            <h3>Traffic Sign Detection using Classical Image Processing</h3>
-                            <p>Created a detection pipeline with denoising, resizing, contrast adjustment, Canny edge detection, Hough Transform, and Douglas-Peucker contour approximation.</p>
-                        </article>
-                        <article class="card project-card">
-                            <div class="project-icon"><i class="fas fa-language"></i></div>
-                            <h3>Text Classification using Random Forest, Word2Vec, and RNN</h3>
-                            <p>Compared Random Forest, Word2Vec-SkipGram with Random Forest, and RNN approaches; evaluated performance with precision and macro-averaged F1 score.</p>
-                        </article>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <footer class="footer">
-            <div class="container footer-inner">
-                <p>© <span id="current-year"></span> Yigit Bayraktaroglu</p>
-                <p>Vienna, Austria | <a href="mailto:yigitbayraktaroglu02@gmail.com">yigitbayraktaroglu02@gmail.com</a></p>
+                </dl>
             </div>
-        </footer>
-    </div>
+        </div>
 
-    <script src="script.js"></script>
+        <section class="section" id="summary" tabindex="-1">
+            <div class="container section-content">
+                <h2 class="section-heading">Summary</h2>
+                <p class="reading-width">
+                    Software Developer and MSc student in Software Engineering at TU Wien, with experience in full-stack development, backend systems, and digital banking solutions. Most recently worked at AlBarakaTech Global, developing the Albaraka Turk Bank Internet Branch using ASP.NET Web Forms. Previous experience includes e-commerce and CRM development with .NET, React, Next.js, SQL, and MongoDB. Holds a BSc in Computer Engineering from Marmara University.
+                </p>
+            </div>
+        </section>
+
+        <section class="section" id="experience" tabindex="-1">
+            <div class="container section-content">
+                <h2 class="section-heading">Experience &amp; Education</h2>
+                <div class="career-content">
+                    <div class="gantt-chart" role="group" aria-label="Experience and education by year" hidden>
+                        <div class="gantt-plot">
+                            <div class="gantt-axis" aria-hidden="true"></div>
+                            <ul class="gantt-rows" role="list"></ul>
+                        </div>
+                        <dl class="gantt-key" aria-hidden="true"></dl>
+                        <div class="gantt-legend">
+                            <span>Experience</span>
+                            <span class="gantt-legend-education">Education</span>
+                            <span class="gantt-legend-projected" hidden>Expected period</span>
+                        </div>
+                        <p class="gantt-note">Year-only dates align with the center of the labeled year.</p>
+                    </div>
+                    <section class="career-detail" aria-labelledby="experience-heading">
+                        <h3 class="career-heading" id="experience-heading">Experience</h3>
+                        <div class="timeline">
+                            <article class="timeline-item" id="albarakatech" data-gantt-label="AlBarakaTech" data-gantt-code="ABT" tabindex="-1">
+                                <p class="timeline-date"><time datetime="2024-11">November 2024</time> – <time datetime="2026-08">August 2026</time></p>
+                                <div>
+                                    <p class="entry-label">AlBarakaTech Global</p>
+                                    <h4>Software Developer</h4>
+                                    <ul class="detail-list">
+                                        <li>Developed the Albaraka Turk Bank Internet Branch as a full-stack developer using ASP.NET Web Forms.</li>
+                                        <li>Contributed to Channel Banking Solutions Department projects focused on digital banking and customer-facing financial services.</li>
+                                        <li>Worked with Agile practices, Azure DevOps, and SonarQube to support maintainable software delivery.</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="timeline-item" id="mobitek" data-gantt-label="Mobitek" data-gantt-code="MBK" tabindex="-1">
+                                <p class="timeline-date"><time datetime="2023-07">July 2023</time> – <time datetime="2024-10">October 2024</time></p>
+                                <div>
+                                    <p class="entry-label">Mobitek Marketing Group</p>
+                                    <h4>Software Developer / Software Development Associate / Software Development Intern</h4>
+                                    <ul class="detail-list">
+                                        <li>Developed backend systems for e-commerce platforms using NopCommerce architecture and .NET server-side logic.</li>
+                                        <li>Built and maintained CRM and front-end features using React, Next.js, MongoDB, and SQL.</li>
+                                        <li>Progressed from intern to associate and software developer roles across one year and six months.</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="timeline-item" id="engineers-club" data-gantt-label="Engineers Club" data-gantt-code="MEC" tabindex="-1">
+                                <p class="timeline-date"><time datetime="2022-05">May 2022</time> – <time datetime="2023-05">May 2023</time></p>
+                                <div>
+                                    <p class="entry-label">Marmara University Young Engineers Club</p>
+                                    <h4>Member of the Board of Directors</h4>
+                                    <ul class="detail-list">
+                                        <li>Organized career days and coordinated social events to support student engagement and professional networking.</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="career-detail" id="education" tabindex="-1" aria-labelledby="education-heading">
+                        <h3 class="career-heading" id="education-heading">Education</h3>
+                        <div class="timeline">
+                            <article class="timeline-item" id="tu-wien" data-gantt-label="TU Wien" data-gantt-code="TUW" tabindex="-1">
+                                <p class="timeline-date"><time datetime="2026-10">October 2026</time> – <time datetime="2028-07" data-expected>July 2028</time> (expected graduation)</p>
+                                <div>
+                                    <p class="entry-label">Technische Universitat Wien</p>
+                                    <h4>Master of Science in Software Engineering</h4>
+                                </div>
+                            </article>
+
+                            <article class="timeline-item" id="marmara" data-gantt-label="Marmara University" data-gantt-code="MU" tabindex="-1">
+                                <p class="timeline-date"><time datetime="2020">2020</time> – <time datetime="2024">2024</time></p>
+                                <div>
+                                    <p class="entry-label">Marmara University</p>
+                                    <h4>Bachelor of Science in Computer Engineering</h4>
+                                    <p class="entry-meta">GPA: 2.9/4.0</p>
+                                </div>
+                            </article>
+
+                            <article class="timeline-item" id="high-school" data-gantt-label="High School" data-gantt-code="HS" tabindex="-1">
+                                <p class="timeline-date"><time datetime="2016">2016</time> – <time datetime="2020">2020</time></p>
+                                <div>
+                                    <p class="entry-label">Evrensel Matematik Koyu Private Science High School</p>
+                                    <h4>High School Diploma</h4>
+                                    <p class="entry-meta">Graduated as Valedictorian</p>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="skills" tabindex="-1">
+            <div class="container section-content">
+                <h2 class="section-heading">Skills</h2>
+                <div class="skill-grid">
+                    <article>
+                        <h3>Programming &amp; Backend</h3>
+                        <ul class="tag-list" role="list">
+                            <li>.NET</li>
+                            <li>ASP.NET Web Forms</li>
+                            <li>Java</li>
+                            <li>Python</li>
+                            <li>SQL</li>
+                            <li>MongoDB</li>
+                        </ul>
+                    </article>
+                    <article>
+                        <h3>Frontend &amp; Mobile</h3>
+                        <ul class="tag-list" role="list">
+                            <li>JavaScript</li>
+                            <li>React</li>
+                            <li>Next.js</li>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>Swift</li>
+                        </ul>
+                    </article>
+                    <article>
+                        <h3>Tools &amp; Practices</h3>
+                        <ul class="tag-list" role="list">
+                            <li>Git</li>
+                            <li>Docker</li>
+                            <li>Azure DevOps</li>
+                            <li>SonarQube</li>
+                            <li>Agile</li>
+                            <li>Scrum</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="languages-certificates" tabindex="-1">
+            <div class="container section-content">
+                <h2 class="section-heading">Languages &amp; Certificates</h2>
+                <div class="split-layout">
+                    <div>
+                        <h3 class="group-heading">Languages</h3>
+                        <dl class="entry-list">
+                            <div>
+                                <dt>English</dt>
+                                <dd>C1 | IELTS Academic 7.0 | April 2025</dd>
+                            </div>
+                            <div>
+                                <dt>Turkish</dt>
+                                <dd>Native</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <div>
+                        <h3 class="group-heading">Training &amp; Awards</h3>
+                        <dl class="entry-list">
+                            <div>
+                                <dt>The Banks Association of Turkey</dt>
+                                <dd>Agile Scrum Training, March 2025</dd>
+                            </div>
+                            <div>
+                                <dt>Patika.dev</dt>
+                                <dd>NewMind AI Fullstack Bootcamp, October 2024 - December 2024</dd>
+                            </div>
+                            <div>
+                                <dt>Global AI</dt>
+                                <dd>Akbank Python Bootcamp, February 2024</dd>
+                            </div>
+                            <div>
+                                <dt>Patika.dev</dt>
+                                <dd>Akbank .NET Bootcamp, December 2023 - January 2024</dd>
+                            </div>
+                            <div>
+                                <dt>Unilever ITopia</dt>
+                                <dd>First place in the case analysis competition</dd>
+                            </div>
+                            <div>
+                                <dt>BTK Academy</dt>
+                                <dd>Git, GitHub, Docker certified courses</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="projects" tabindex="-1">
+            <div class="container section-content">
+                <h2 class="section-heading">Projects</h2>
+                <div>
+                    <article class="project-card project-card--featured">
+                        <h3>Bachelor Thesis: Football Match Analysis</h3>
+                        <p>Deep learning-based football video analysis system using YOLOv5, K-Means clustering, ball interpolation, and camera motion estimation.</p>
+                        <a class="project-link" href="https://github.com/yigitbayraktaroglu/FootballAnalysis" target="_blank" rel="noreferrer">View thesis on GitHub</a>
+                    </article>
+                    <article class="project-card">
+                        <h3>Traffic Index Prediction using Machine Learning</h3>
+                        <p>Built a traffic congestion prediction model for Istanbul using weather and traffic data, with Gradient Boosting reaching the best MAE of about 3.50.</p>
+                    </article>
+                    <article class="project-card">
+                        <h3>Traffic Sign Detection using Classical Image Processing</h3>
+                        <p>Created a detection pipeline with denoising, resizing, contrast adjustment, Canny edge detection, Hough Transform, and Douglas-Peucker contour approximation.</p>
+                    </article>
+                    <article class="project-card">
+                        <h3>Text Classification using Random Forest, Word2Vec, and RNN</h3>
+                        <p>Compared Random Forest, Word2Vec-SkipGram with Random Forest, and RNN approaches; evaluated performance with precision and macro-averaged F1 score.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© <span id="current-year">2026</span> Yigit Bayraktaroglu</p>
+            <p>Vienna, Austria | <a href="mailto:yigitbayraktaroglu02@gmail.com">yigitbayraktaroglu02@gmail.com</a></p>
+        </div>
+    </footer>
 </body>
 </html>
