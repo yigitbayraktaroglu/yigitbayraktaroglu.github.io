@@ -1,2 +1,5 @@
 .DS_Store
 .agents
+node_modules/
+dist/
+skills-lock.json
