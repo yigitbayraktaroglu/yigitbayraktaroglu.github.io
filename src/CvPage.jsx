@@ -1,16 +1,16 @@
-import { lazy, Suspense, useEffect } from 'react'
-import { ArrowUpRight, Braces, Mail, MapPin, Workflow } from 'lucide-react'
+import { useEffect } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import Career from './Career'
+import Hero from './Hero'
+import SiteFooter from './SiteFooter'
 import SiteHeader from './SiteHeader'
-import { email, languages, profile, projects, skills, summary, training } from './portfolio'
+import { languages, projects, sections, skills, summary, training } from './portfolio'
 
-const Globe = lazy(() => import('./globe/Globe'))
-
-const profileIcons = [MapPin, Workflow, Braces]
+const links = [...sections.map(({ id, label }) => ({ id, href: `#${id}`, label })), { href: '/', label: 'Globe view' }]
 
 function DefinitionList({ items }) {
   return (
@@ -34,45 +34,7 @@ function Section({ id, title, children }) {
   )
 }
 
-function Hero() {
-  return (
-    <section className="hero" aria-labelledby="portfolio-title">
-      <div className="hero-main">
-        <h1 id="portfolio-title">Yigit <span>Bayraktaroglu</span></h1>
-        <p className="hero-role">Software Developer and MSc student at TU Wien</p>
-        <div className="hero-actions">
-          <Button asChild size="lg">
-            <a href={`mailto:${email}`}><Mail data-icon="inline-start" />Email me</a>
-          </Button>
-          <Button asChild variant="outline" size="lg">
-            <a href="https://github.com/yigitbayraktaroglu" target="_blank" rel="noreferrer">GitHub<ArrowUpRight data-icon="inline-end" /></a>
-          </Button>
-          <Button asChild variant="outline" size="lg">
-            <a href="https://www.linkedin.com/in/yigit-bayraktaroglu/" target="_blank" rel="noreferrer">LinkedIn<ArrowUpRight data-icon="inline-end" /></a>
-          </Button>
-        </div>
-      </div>
-      <aside className="profile-panel" aria-label="Profile details">
-        <Suspense fallback={<div className="profile-globe" aria-hidden="true" />}>
-          <Globe />
-        </Suspense>
-        <dl className="profile-list">
-          {profile.map(({ label, value }, index) => {
-            const Icon = profileIcons[index]
-            return (
-              <div key={label}>
-                <dt><Icon aria-hidden="true" />{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            )
-          })}
-        </dl>
-      </aside>
-    </section>
-  )
-}
-
-export default function App() {
+export default function CvPage() {
   useEffect(() => {
     const id = window.location.hash.slice(1)
     if (!id) return
@@ -82,7 +44,7 @@ export default function App() {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader links={links} homeHref="/" />
       <main className="page-width" id="main-content" tabIndex={-1}>
         <Hero />
         <Section id="summary" title="Summary">
@@ -137,12 +99,7 @@ export default function App() {
           </div>
         </Section>
       </main>
-      <footer className="site-footer">
-        <div className="page-width footer-inner">
-          <p>© {new Date().getFullYear()} Yigit Bayraktaroglu</p>
-          <p>Vienna, Austria <span aria-hidden="true">·</span> <a href={`mailto:${email}`}>{email}</a></p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   )
 }

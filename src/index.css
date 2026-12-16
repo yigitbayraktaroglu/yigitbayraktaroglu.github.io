@@ -310,6 +310,97 @@ button:focus-visible {
   padding-inline: 0.9rem;
 }
 
+.hero-cv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.1rem;
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+  font-weight: 560;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.25em;
+  transition: color 0.2s;
+}
+
+.hero-cv-link:hover {
+  color: var(--primary);
+}
+
+.hero-cv-link svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.scroll-cue {
+  position: fixed;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  transform: translateX(-50%);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: scroll-cue-in 0.8s 0.9s both ease-out;
+}
+
+.scroll-cue[data-inline] {
+  bottom: auto;
+}
+
+.scroll-cue:hover {
+  color: var(--primary);
+}
+
+.scroll-cue-track {
+  position: relative;
+  width: 1px;
+  height: 2.4rem;
+  overflow: hidden;
+  background: linear-gradient(to bottom, color-mix(in srgb, currentColor 45%, transparent), transparent);
+}
+
+.scroll-cue-track span {
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: scroll-cue-dot 1.8s infinite cubic-bezier(0.6, 0, 0.4, 1);
+}
+
+@keyframes scroll-cue-in {
+  from { opacity: 0; translate: 0 0.5rem; }
+}
+
+@keyframes scroll-cue-dot {
+  0% { transform: translateY(-6px); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(2.4rem); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue,
+  .scroll-cue-track span {
+    animation: none;
+  }
+
+  .scroll-cue-track span {
+    top: 40%;
+  }
+}
+
 .profile-panel {
   position: relative;
   isolation: isolate;
@@ -335,42 +426,8 @@ button:focus-visible {
 }
 
 .profile-globe {
-  position: relative;
   height: clamp(12rem, 19vw, 16rem);
   margin: calc(var(--profile-padding) * -1) calc(var(--profile-padding) * -1) 0.4rem;
-  overflow: hidden;
-  mask-image: linear-gradient(#000 70%, #0000);
-}
-
-.profile-globe canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.globe-label {
-  position: absolute;
-  top: 0;
-  left: 0;
-  margin: -1.65rem 0 0 0.45rem;
-  padding: 0.12rem 0.4rem;
-  border: 1px solid #fff4;
-  border-radius: 999px;
-  background: #fff1;
-  backdrop-filter: blur(4px);
-  color: var(--profile-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.035em;
-  white-space: nowrap;
-  pointer-events: none;
-  transition: opacity 0.3s;
-}
-
-.globe-label[data-city='istanbul'] {
-  margin: 0.35rem 0 0 -0.45rem;
-  translate: -100% 0;
-  color: var(--profile-muted);
 }
 
 .profile-list {
@@ -442,49 +499,102 @@ button:focus-visible {
   background-color: var(--accent);
 }
 
-.journey {
-  --journey-stage-height: min(calc(100svh - var(--header-height) - 2rem), 42rem);
-  --journey-step-scroll: 70svh;
-  position: relative;
-  height: calc(var(--journey-stage-height) + (var(--journey-steps) - 1) * var(--journey-step-scroll));
+.brand {
+  position: absolute;
+  z-index: 11;
+  top: 0;
+  left: 0;
+  color: var(--foreground);
+  text-decoration: none;
 }
 
-.journey-stage {
-  position: sticky;
-  top: calc(var(--header-height) + 1rem);
-  height: var(--journey-stage-height);
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: calc(var(--radius) * 2);
-  background-color: var(--profile-surface);
+.brand[data-settled='true'] {
+  position: fixed;
+}
+
+.brand-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  line-height: 0.96;
+  letter-spacing: -0.067em;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  transition: color 0.3s;
+  will-change: transform;
+}
+
+.brand-last,
+.brand-dot {
+  color: var(--primary);
+}
+
+.brand-dot {
+  position: absolute;
+  top: 0;
+}
+
+html.has-brand .hero h1 {
+  opacity: 0;
+}
+
+html[data-world] .brand-line {
   color: var(--profile-foreground);
 }
 
-.journey-stage::before {
+html[data-world] .brand-dot {
+  color: var(--profile-muted);
+}
+
+.floating-theme {
+  position: fixed;
+  z-index: 11;
+  top: calc((var(--header-height) - 2.75rem) / 2);
+  right: max(var(--page-gutter), calc((100% - 74rem) / 2));
+}
+
+html[data-world] .floating-theme [data-slot='button'] {
+  border-color: #fff5;
+  background: #fff1;
+  color: var(--profile-foreground);
+}
+
+.world-layer {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  isolation: isolate;
+  background-color: var(--profile-surface);
+  color: var(--profile-foreground);
+  pointer-events: none;
+  clip-path: inset(100% 0 0 0);
+}
+
+.world-layer::before {
   position: absolute;
   z-index: -1;
   inset: 0;
   background-image:
-    radial-gradient(ellipse at 70% 0%, #838cff55, transparent 70%),
+    radial-gradient(ellipse at 70% 0%, #838cff40, transparent 70%),
     linear-gradient(#fff1 1px, transparent 1px),
     linear-gradient(90deg, #fff1 1px, transparent 1px);
   background-size: auto, 1.5rem 1.5rem, 1.5rem 1.5rem;
-  mask-image: radial-gradient(ellipse at 65% 35%, #000 20%, #0000 80%);
+  mask-image: radial-gradient(ellipse at 65% 30%, #000 10%, #0000 75%);
   content: '';
 }
 
-.journey-canvas {
+.world-canvas {
   position: absolute;
   inset: 0;
 }
 
-.journey-canvas canvas {
+.world-canvas canvas {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.journey-label {
+.world-label {
   position: absolute;
   top: 0;
   left: 0;
@@ -499,114 +609,242 @@ button:focus-visible {
   font-size: 0.68rem;
   letter-spacing: 0.035em;
   white-space: nowrap;
-  pointer-events: none;
   opacity: 0;
 }
 
-.journey-label[data-active='true'] {
+.world-label[data-active],
+.world-label[data-kind='hero'] {
   border-color: #fff8;
   background: #fff2;
   color: var(--profile-foreground);
 }
 
-.journey-card {
-  position: absolute;
-  bottom: clamp(1rem, 2.5vw, 1.5rem);
-  left: clamp(1rem, 2.5vw, 1.5rem);
-  width: min(21rem, calc(100% - 2rem));
-  padding: 1.1rem 1.2rem;
-  border: 1px solid #fff3;
-  border-radius: calc(var(--radius) * 1.5);
-  background: color-mix(in srgb, var(--profile-surface) 72%, transparent);
-  backdrop-filter: blur(10px);
-  animation: journey-card-in 0.45s ease-out;
+.world-label[data-kind='hero'] {
+  margin: -1.65rem 0 0 0.45rem;
+  font-size: 0.66rem;
 }
 
-@keyframes journey-card-in {
+.world-label[data-side='left'] {
+  margin: 0.35rem 0 0 -0.45rem;
+  translate: -100% 0;
+  color: var(--profile-muted);
+}
+
+.world-label[data-kind='star'] {
+  margin: 0.55rem 0 0 0;
+  translate: -50% 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+  color: var(--profile-foreground);
+  font-size: 0.7rem;
+}
+
+.world-label[data-kind='satellite'] {
+  margin: -0.6rem 0 0 0.75rem;
+  font-size: 0.64rem;
+}
+
+.world-card,
+.world-chapters {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.world-card.is-shown,
+.world-chapters.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.world-card {
+  position: absolute;
+  bottom: clamp(1rem, 4vh, 2.5rem);
+  left: var(--page-gutter);
+  width: min(25rem, calc(100% - 2 * var(--page-gutter)));
+  max-height: calc(100svh - var(--header-height) - 3rem);
+  overflow-y: auto;
+  padding: 1.2rem 1.3rem;
+  border: 1px solid #fff3;
+  border-radius: calc(var(--radius) * 1.5);
+  background: color-mix(in srgb, var(--profile-surface) 74%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.world-card.is-shown {
+  animation: world-card-in 0.45s ease-out;
+}
+
+@keyframes world-card-in {
   from {
     opacity: 0;
     transform: translateY(0.6rem);
   }
 }
 
-.journey-meta,
-.journey-hint,
-.journey-also {
+.world-meta,
+.world-aside {
   color: var(--profile-muted);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.035em;
 }
 
-.journey-organization {
+.world-title {
   margin-top: 0.45rem;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 650;
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
 
-.journey-title {
+.world-subtitle {
   margin-top: 0.2rem;
   color: var(--profile-muted);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   line-height: 1.45;
 }
 
-.journey-place {
+.world-text {
+  margin-top: 0.55rem;
+  color: var(--profile-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.world-place {
   display: flex;
   align-items: center;
   gap: 0.35rem;
   margin-top: 0.7rem;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 580;
 }
 
-.journey-place svg {
+.world-place svg {
   width: 0.9rem;
   height: 0.9rem;
 }
 
-.journey-note {
-  margin-top: 0.35rem;
-  font-size: 0.82rem;
-}
-
-.journey-also,
-.journey-hint {
+.world-aside {
   margin-top: 0.7rem;
   padding-top: 0.6rem;
   border-top: 1px solid #fff3;
   line-height: 1.5;
 }
 
-.journey-steps {
-  position: absolute;
-  top: clamp(1rem, 2.5vw, 1.5rem);
-  right: clamp(1rem, 2.5vw, 1.5rem);
-  display: flex;
-  gap: 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.04em;
+.world-facts {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid #fff3;
 }
 
-.journey-steps li {
-  padding: 0.15rem 0.4rem;
-  border: 1px solid #fff3;
-  border-radius: 999px;
-  color: #fff8;
-  transition: background-color 0.3s, color 0.3s;
-}
-
-.journey-steps li[data-state='done'] {
+.world-facts dt {
   color: var(--profile-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.035em;
 }
 
-.journey-steps li[data-state='active'] {
-  border-color: var(--profile-foreground);
-  background: var(--profile-foreground);
-  color: var(--profile-surface);
+.world-facts dd {
+  font-size: 0.86rem;
+  font-weight: 560;
+  line-height: 1.45;
+}
+
+.world-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.8rem;
+}
+
+.world-tags li {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid #fff4;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.world-list {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid #fff3;
+  color: var(--profile-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.world-list strong {
+  display: block;
+  color: var(--profile-foreground);
+  font-weight: 600;
+}
+
+.world-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+
+.world-card [data-slot='button'][data-variant='outline'] {
+  border-color: #fff5;
+  background: #fff1;
+  color: var(--profile-foreground);
+}
+
+.world-cv-link {
+  margin-top: 0.9rem;
+}
+
+.world-chapters {
+  position: absolute;
+  top: 50%;
+  right: var(--page-gutter);
+  transform: translateY(-50%);
+}
+
+.world-chapters ol {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.world-chapters a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  padding: 0.3rem 0;
+  color: #fffa;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.world-chapters a::after {
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  content: '';
+  transition: background-color 0.3s;
+}
+
+.world-chapters a:hover,
+.world-chapters a[aria-current] {
+  color: var(--profile-foreground);
+}
+
+.world-chapters a[aria-current]::after {
+  background: currentColor;
 }
 
 .career-group {
@@ -799,14 +1037,42 @@ button:focus-visible {
     height: 12rem;
   }
 
-  .journey-card {
+  .world-card {
     right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
     width: auto;
+    max-height: 46svh;
   }
 
-  .journey-steps {
+  .world-chapters {
+    top: calc(var(--header-height) + 0.25rem);
+    right: 1rem;
     left: 1rem;
-    right: auto;
+    transform: none;
+  }
+
+  .world-chapters ol {
+    display: flex;
+    gap: 0.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .world-chapters a {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid #fff3;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .world-chapters a::after {
+    display: none;
+  }
+
+  .world-chapters a[aria-current] {
+    background: var(--profile-foreground);
+    color: var(--profile-surface);
   }
 
   .career-entry,
@@ -824,8 +1090,8 @@ button:focus-visible {
 
   .section-menu,
   [data-slot='button'],
-  .journey-card,
-  .journey-steps li {
+  .world-card,
+  .world-chapters a {
     animation: none;
     transition: none;
   }

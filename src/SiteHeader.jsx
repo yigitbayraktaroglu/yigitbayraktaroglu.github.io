@@ -9,9 +9,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { sections } from './portfolio'
 
-function ThemeButton() {
+export function ThemeButton() {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
 
   useEffect(() => {
@@ -78,7 +77,8 @@ function ReadingProgress() {
   return <div ref={track} className="reading-progress" aria-hidden="true" />
 }
 
-export default function SiteHeader() {
+// links: [{ href, label, id? }]; id names the element to focus after picking it from the mobile menu.
+export default function SiteHeader({ links, homeHref = '#' }) {
   const menuTrigger = useRef(null)
   const focusAfterClosing = useRef(null)
 
@@ -87,9 +87,9 @@ export default function SiteHeader() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
         <div className="page-width header-inner">
-          <a className="wordmark" href="#" aria-label="Yigit Bayraktaroglu, back to top">YB<span aria-hidden="true">.</span></a>
+          <a className="wordmark" href={homeHref} aria-label={homeHref === '#' ? 'Yigit Bayraktaroglu, back to top' : 'Yigit Bayraktaroglu, home'}>YB<span aria-hidden="true">.</span></a>
           <nav className="desktop-nav" aria-label="Portfolio sections">
-            {sections.map(({ id, label }) => <a key={id} href={`#${id}`}>{label}</a>)}
+            {links.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
           </nav>
           <div className="header-actions">
             <ThemeButton />
@@ -114,9 +114,9 @@ export default function SiteHeader() {
                   }}
                 >
                   <DropdownMenuGroup>
-                    {sections.map(({ id, label }) => (
-                      <DropdownMenuItem key={id} asChild onSelect={() => { focusAfterClosing.current = document.getElementById(id) }}>
-                        <a href={`#${id}`}>{label}</a>
+                    {links.map(({ id, href, label }) => (
+                      <DropdownMenuItem key={href} asChild onSelect={() => { focusAfterClosing.current = id ? document.getElementById(id) : null }}>
+                        <a href={href}>{label}</a>
                       </DropdownMenuItem>
                     ))}
                   </DropdownMenuGroup>

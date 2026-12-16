@@ -1,4 +1,3 @@
-import Journey from './journey/Journey'
 import { career } from './portfolio'
 
 const monthFormatter = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -41,7 +40,6 @@ function CareerGroup({ kind }) {
 export default function Career() {
   return (
     <>
-      <Journey />
       <CareerGroup kind="Experience" />
       <CareerGroup kind="Education" />
     </>
