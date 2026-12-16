@@ -317,7 +317,8 @@ button:focus-visible {
   border-radius: calc(var(--radius) * 2);
   background-color: var(--profile-surface);
   color: var(--profile-foreground);
-  padding: clamp(1.4rem, 3vw, 2.5rem);
+  --profile-padding: clamp(1.4rem, 3vw, 2.5rem);
+  padding: var(--profile-padding);
 }
 
 .profile-panel::before {
@@ -333,12 +334,43 @@ button:focus-visible {
   content: '';
 }
 
-.profile-motif {
-  width: 2.25rem;
-  height: 2.25rem;
-  margin-bottom: 1.4rem;
+.profile-globe {
+  position: relative;
+  height: clamp(12rem, 19vw, 16rem);
+  margin: calc(var(--profile-padding) * -1) calc(var(--profile-padding) * -1) 0.4rem;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 70%, #0000);
+}
+
+.profile-globe canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.globe-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: -1.65rem 0 0 0.45rem;
+  padding: 0.12rem 0.4rem;
+  border: 1px solid #fff4;
+  border-radius: 999px;
+  background: #fff1;
+  backdrop-filter: blur(4px);
+  color: var(--profile-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.globe-label[data-city='istanbul'] {
+  margin: 0.35rem 0 0 -0.45rem;
+  translate: -100% 0;
   color: var(--profile-muted);
-  stroke-width: 1.45;
 }
 
 .profile-list {
@@ -397,21 +429,6 @@ button:focus-visible {
   text-wrap: pretty;
 }
 
-.chart-card {
-  --chart-label-width: 10rem;
-  --card-spacing: clamp(0.9rem, 2.3vw, 1.6rem);
-}
-
-.chart-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  column-gap: 1rem;
-  row-gap: 0.65rem;
-}
-
-.chart-header h3,
 .group-heading,
 .card-heading {
   font-size: 1.04rem;
@@ -420,104 +437,176 @@ button:focus-visible {
   letter-spacing: -0.023em;
 }
 
-.chart-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.85rem;
-  color: var(--muted-foreground);
-  font-size: 0.72rem;
-}
-
-.chart-legend li {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.chart-swatch,
-.chart-bar {
-  background: var(--chart-1);
-}
-
-.chart-swatch {
-  width: 0.82rem;
-  height: 0.57rem;
-  border-radius: 0.2rem;
-}
-
-.chart-swatch.education,
-.chart-bar.education {
-  background: repeating-linear-gradient(135deg, var(--chart-2) 0 4px, color-mix(in srgb, var(--chart-2) 80%, var(--card)) 4px 6px);
-}
-
-.chart-swatch.projected,
-.chart-bar.projected {
-  border: 1px dashed var(--chart-2);
-  background: color-mix(in srgb, var(--chart-2) 12%, var(--card));
-}
-
-.chart-axis {
-  position: relative;
-  height: 1.75rem;
-  margin-inline-start: var(--chart-label-width);
-  color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.69rem;
-}
-
-.chart-axis span {
-  position: absolute;
-  padding-inline-start: 0.18rem;
-  white-space: nowrap;
-}
-
-.chart-row {
-  display: grid;
-  grid-template-columns: var(--chart-label-width) minmax(0, 1fr);
-  min-height: 2.75rem;
-  align-items: stretch;
-  border-top: 1px solid var(--border);
-}
-
-.chart-label,
-.chart-code {
-  align-self: center;
-  padding-inline-end: 0.45rem;
-  font-size: 0.8rem;
-  font-weight: 580;
-}
-
-.chart-code,
-.chart-key {
-  display: none;
-}
-
-.chart-track {
-  position: relative;
-  background-image: linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: var(--tick-width) 100%;
-}
-
-.chart-bar {
-  position: absolute;
-  top: 50%;
-  height: 0.7rem;
-  border-radius: 0.25rem;
-  transform: translateY(-50%);
-}
-
-.chart-row:hover,
-.chart-row:focus-visible,
 .career-entry:target {
   border-radius: var(--radius-sm);
   background-color: var(--accent);
 }
 
-.chart-note {
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--border);
-  color: var(--muted-foreground);
-  font-size: 0.75rem;
+.journey {
+  --journey-stage-height: min(calc(100svh - var(--header-height) - 2rem), 42rem);
+  --journey-step-scroll: 70svh;
+  position: relative;
+  height: calc(var(--journey-stage-height) + (var(--journey-steps) - 1) * var(--journey-step-scroll));
+}
+
+.journey-stage {
+  position: sticky;
+  top: calc(var(--header-height) + 1rem);
+  height: var(--journey-stage-height);
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: calc(var(--radius) * 2);
+  background-color: var(--profile-surface);
+  color: var(--profile-foreground);
+}
+
+.journey-stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 70% 0%, #838cff55, transparent 70%),
+    linear-gradient(#fff1 1px, transparent 1px),
+    linear-gradient(90deg, #fff1 1px, transparent 1px);
+  background-size: auto, 1.5rem 1.5rem, 1.5rem 1.5rem;
+  mask-image: radial-gradient(ellipse at 65% 35%, #000 20%, #0000 80%);
+  content: '';
+}
+
+.journey-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.journey-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.journey-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: -1.85rem 0 0 0.6rem;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid #fff3;
+  border-radius: 999px;
+  background: #fff1;
+  backdrop-filter: blur(4px);
+  color: var(--profile-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.journey-label[data-active='true'] {
+  border-color: #fff8;
+  background: #fff2;
+  color: var(--profile-foreground);
+}
+
+.journey-card {
+  position: absolute;
+  bottom: clamp(1rem, 2.5vw, 1.5rem);
+  left: clamp(1rem, 2.5vw, 1.5rem);
+  width: min(21rem, calc(100% - 2rem));
+  padding: 1.1rem 1.2rem;
+  border: 1px solid #fff3;
+  border-radius: calc(var(--radius) * 1.5);
+  background: color-mix(in srgb, var(--profile-surface) 72%, transparent);
+  backdrop-filter: blur(10px);
+  animation: journey-card-in 0.45s ease-out;
+}
+
+@keyframes journey-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+
+.journey-meta,
+.journey-hint,
+.journey-also {
+  color: var(--profile-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.035em;
+}
+
+.journey-organization {
+  margin-top: 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.journey-title {
+  margin-top: 0.2rem;
+  color: var(--profile-muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.journey-place {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 580;
+}
+
+.journey-place svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.journey-note {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+}
+
+.journey-also,
+.journey-hint {
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #fff3;
+  line-height: 1.5;
+}
+
+.journey-steps {
+  position: absolute;
+  top: clamp(1rem, 2.5vw, 1.5rem);
+  right: clamp(1rem, 2.5vw, 1.5rem);
+  display: flex;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+}
+
+.journey-steps li {
+  padding: 0.15rem 0.4rem;
+  border: 1px solid #fff3;
+  border-radius: 999px;
+  color: #fff8;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.journey-steps li[data-state='done'] {
+  color: var(--profile-muted);
+}
+
+.journey-steps li[data-state='active'] {
+  border-color: var(--profile-foreground);
+  background: var(--profile-foreground);
+  color: var(--profile-surface);
 }
 
 .career-group {
@@ -706,54 +795,18 @@ button:focus-visible {
     margin-top: 1.05rem;
   }
 
-  .profile-motif {
-    display: none;
+  .profile-globe {
+    height: 12rem;
   }
 
-  .chart-card {
-    --chart-label-width: 2.55rem;
+  .journey-card {
+    right: 1rem;
+    width: auto;
   }
 
-  .chart-label {
-    position: absolute;
-    block-size: 1px;
-    inline-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .chart-code {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-  }
-
-  .chart-axis {
-    font-size: 0.65rem;
-  }
-
-  .chart-key {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.25rem 0.65rem;
-    padding-block: 0.75rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.69rem;
-  }
-
-  .chart-key div {
-    display: grid;
-    grid-template-columns: 1.75rem minmax(0, 1fr);
-    gap: 0.15rem;
-  }
-
-  .chart-key dt {
-    font-family: var(--font-mono);
-    font-weight: 650;
-  }
-
-  .chart-key dd {
-    color: var(--muted-foreground);
+  .journey-steps {
+    left: 1rem;
+    right: auto;
   }
 
   .career-entry,
@@ -770,7 +823,9 @@ button:focus-visible {
   }
 
   .section-menu,
-  [data-slot='button'] {
+  [data-slot='button'],
+  .journey-card,
+  .journey-steps li {
     animation: none;
     transition: none;
   }

@@ -132,3 +132,24 @@ export const projects = [
     description: 'Compared Random Forest, Word2Vec-SkipGram with Random Forest, and RNN approaches; evaluated performance with precision and macro-averaged F1 score.',
   },
 ]
+
+// Places along the career route, in order, for the journey globe. Each stop shows the
+// career entry with the same id; altitude is the camera's height above the globe (radius 1).
+export const journey = {
+  overview: { lat: 42, lon: 24, altitude: 2.3 },
+  stops: [
+    { id: 'high-school', label: 'İzmit', place: 'İzmit, Kocaeli', lat: 40.7654, lon: 29.9408, altitude: 0.06 },
+    { id: 'marmara', alsoIds: ['engineers-club'], label: 'Maltepe', place: 'Maltepe, Istanbul', lat: 40.9497, lon: 29.152, altitude: 0.045 },
+    { id: 'mobitek', label: 'Kadıköy', place: 'Kadıköy, Istanbul', lat: 40.9906, lon: 29.029, altitude: 0.045 },
+    { id: 'albarakatech', label: 'Pendik', place: 'Pendik, Istanbul', lat: 40.877, lon: 29.234, altitude: 0.045 },
+    {
+      id: 'tu-wien',
+      label: 'Vienna',
+      place: 'Karlsplatz, Vienna',
+      lat: 48.199,
+      lon: 16.37,
+      // Frame Vienna with the route from Istanbul still in view.
+      view: { lat: 45.6, lon: 21, altitude: 1.25 },
+    },
+  ],
+}

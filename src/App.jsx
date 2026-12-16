@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { ArrowUpRight, Braces, CodeXml, Mail, MapPin, Workflow } from 'lucide-react'
+import { lazy, Suspense, useEffect } from 'react'
+import { ArrowUpRight, Braces, Mail, MapPin, Workflow } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -7,6 +7,8 @@ import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import Career from './Career'
 import SiteHeader from './SiteHeader'
 import { email, languages, profile, projects, skills, summary, training } from './portfolio'
+
+const Globe = lazy(() => import('./globe/Globe'))
 
 const profileIcons = [MapPin, Workflow, Braces]
 
@@ -51,7 +53,9 @@ function Hero() {
         </div>
       </div>
       <aside className="profile-panel" aria-label="Profile details">
-        <CodeXml className="profile-motif" aria-hidden="true" />
+        <Suspense fallback={<div className="profile-globe" aria-hidden="true" />}>
+          <Globe />
+        </Suspense>
         <dl className="profile-list">
           {profile.map(({ label, value }, index) => {
             const Icon = profileIcons[index]
@@ -69,8 +73,6 @@ function Hero() {
 }
 
 export default function App() {
-  const today = new Date()
-
   useEffect(() => {
     const id = window.location.hash.slice(1)
     if (!id) return
@@ -87,7 +89,7 @@ export default function App() {
           <p className="summary-copy">{summary}</p>
         </Section>
         <Section id="experience" title="Experience & Education">
-          <Career today={today} />
+          <Career />
         </Section>
         <Section id="skills" title="Skills">
           <div className="skill-grid">
@@ -137,7 +139,7 @@ export default function App() {
       </main>
       <footer className="site-footer">
         <div className="page-width footer-inner">
-          <p>© {today.getFullYear()} Yigit Bayraktaroglu</p>
+          <p>© {new Date().getFullYear()} Yigit Bayraktaroglu</p>
           <p>Vienna, Austria <span aria-hidden="true">·</span> <a href={`mailto:${email}`}>{email}</a></p>
         </div>
       </footer>
