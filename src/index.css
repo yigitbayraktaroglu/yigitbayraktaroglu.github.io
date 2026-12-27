@@ -2,25 +2,13 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
+@import "./palette.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: 'Geist Variable', sans-serif;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
@@ -48,73 +36,27 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* The names shadcn/ui expects, mapped to palette.css. */
 :root {
-    --background: #f7f8fc;
-    --foreground: #15182d;
-    --card: #ffffff;
-    --card-foreground: #15182d;
-    --popover: #ffffff;
-    --popover-foreground: #15182d;
-    --primary: #343ad4;
-    --primary-foreground: #ffffff;
-    --secondary: #eaedfb;
-    --secondary-foreground: #343866;
-    --muted: #eef0f8;
-    --muted-foreground: #515a72;
-    --accent: #e5e9fb;
-    --accent-foreground: #252954;
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: #dbe0ef;
-    --input: #dbe0ef;
-    --ring: #4147ce;
-    --chart-1: #4d56df;
-    --chart-2: #127765;
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --card: var(--paper);
+    --card-foreground: var(--ink);
+    --popover: var(--paper);
+    --popover-foreground: var(--ink);
+    --primary: var(--ink);
+    --primary-foreground: var(--on-ink);
+    --secondary: var(--tag-1);
+    --secondary-foreground: var(--ink);
+    --muted: var(--surface);
+    --muted-foreground: var(--ink-muted);
+    --accent: var(--surface);
+    --accent-foreground: var(--ink);
+    --destructive: var(--danger);
+    --border: var(--line);
+    --input: var(--line-strong);
+    --ring: var(--link);
     --radius: 0.85rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-    --background: #101223;
-    --foreground: #eef0fb;
-    --card: #181b31;
-    --card-foreground: #eef0fb;
-    --popover: #181b31;
-    --popover-foreground: #eef0fb;
-    --primary: #aeb6ff;
-    --primary-foreground: #171a3e;
-    --secondary: #2b3050;
-    --secondary-foreground: #e0e4ff;
-    --muted: #222640;
-    --muted-foreground: #b3bbd5;
-    --accent: #292f51;
-    --accent-foreground: #eef0fb;
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: #343953;
-    --input: #39405b;
-    --ring: #aeb6ff;
-    --chart-1: #9aa5ff;
-    --chart-2: #60d3b6;
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
 }
 
 @layer base {
@@ -130,19 +72,10 @@
 }
 
 :root {
-  color-scheme: light;
   --page-gutter: clamp(1.125rem, 4vw, 3rem);
   --header-height: 4.25rem;
   --section-spacing: clamp(2.5rem, 5.4vw, 4.875rem);
   --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
-  --profile-surface: #252bb3;
-  --profile-foreground: #fff;
-  --profile-muted: #dee1ff;
-}
-
-.dark {
-  color-scheme: dark;
-  --profile-surface: #252a68;
 }
 
 html {
@@ -208,8 +141,6 @@ button:focus-visible {
 
 /* Ink on light surfaces; on dark ones the lettering and the portrait's face turn to paper. */
 .logo {
-  --logo-ink: #161616;
-  --logo-paper: #f5f3ef;
   display: block;
   width: auto;
   height: 2.75rem;
@@ -264,7 +195,7 @@ button:focus-visible {
 
 .desktop-nav a:hover,
 .site-footer a:hover {
-  color: var(--primary);
+  color: var(--link);
 }
 
 .header-actions {
@@ -294,7 +225,7 @@ button:focus-visible {
   position: absolute;
   inset: auto 0 -1px;
   height: 2px;
-  background: var(--primary);
+  background: var(--link);
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -316,7 +247,6 @@ button:focus-visible {
 
 .hero h1 span {
   display: block;
-  color: var(--primary);
 }
 
 .hero-role {
@@ -353,7 +283,7 @@ button:focus-visible {
 }
 
 .hero-cv-link:hover {
-  color: var(--primary);
+  color: var(--link);
 }
 
 .hero-cv-link svg {
@@ -381,7 +311,7 @@ button:focus-visible {
 }
 
 .scroll-cue:hover {
-  color: var(--primary);
+  color: var(--link);
 }
 
 .scroll-cue-arrow {
@@ -397,7 +327,7 @@ button:focus-visible {
   padding-inline: 1.25rem 1rem;
   border-radius: 999px;
   background: var(--primary);
-  box-shadow: 0 0.5rem 1.75rem #0006;
+  box-shadow: 0 0.5rem 1.75rem var(--shadow);
   color: var(--primary-foreground);
   font-size: 0.78rem;
   font-weight: 600;
@@ -460,27 +390,13 @@ button:focus-visible {
 }
 
 .profile-panel {
-  position: relative;
-  isolation: isolate;
   overflow: hidden;
+  border: 1px solid var(--line-strong);
   border-radius: calc(var(--radius) * 2);
-  background-color: var(--profile-surface);
-  color: var(--profile-foreground);
+  background-color: var(--surface);
+  color: var(--ink);
   --profile-padding: clamp(1.4rem, 3vw, 2.5rem);
   padding: var(--profile-padding);
-}
-
-.profile-panel::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    radial-gradient(ellipse at 92% 9%, #838cff65, transparent 64%),
-    linear-gradient(#fff1 1px, transparent 1px),
-    linear-gradient(90deg, #fff1 1px, transparent 1px);
-  background-size: auto, 1.5rem 1.5rem, 1.5rem 1.5rem;
-  mask-image: linear-gradient(215deg, #000 12%, #0000 79%);
-  content: '';
 }
 
 .profile-globe {
@@ -495,14 +411,14 @@ button:focus-visible {
 
 .profile-list div + div {
   padding-top: 0.9rem;
-  border-top: 1px solid #fff4;
+  border-top: 1px solid var(--line-strong);
 }
 
 .profile-list dt {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--profile-muted);
+  color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.035em;
@@ -564,34 +480,15 @@ button:focus-visible {
   right: max(var(--page-gutter), calc((100% - 74rem) / 2));
 }
 
-html[data-world] .floating-theme [data-slot='button'] {
-  border-color: #fff5;
-  background: #fff1;
-  color: var(--profile-foreground);
-}
-
 .world-layer {
   position: fixed;
   z-index: 5;
   inset: 0;
   isolation: isolate;
-  background-color: var(--profile-surface);
-  color: var(--profile-foreground);
+  background-color: var(--surface);
+  color: var(--ink);
   pointer-events: none;
   clip-path: inset(100% 0 0 0);
-}
-
-.world-layer::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    radial-gradient(ellipse at 70% 0%, #838cff40, transparent 70%),
-    linear-gradient(#fff1 1px, transparent 1px),
-    linear-gradient(90deg, #fff1 1px, transparent 1px);
-  background-size: auto, 1.5rem 1.5rem, 1.5rem 1.5rem;
-  mask-image: radial-gradient(ellipse at 65% 30%, #000 10%, #0000 75%);
-  content: '';
 }
 
 .world-canvas {
@@ -611,10 +508,10 @@ html[data-world] .floating-theme [data-slot='button'] {
   left: 0;
   margin: -1.85rem 0 0 0.6rem;
   padding: 0.12rem 0.45rem;
-  border: 1px solid #fff3;
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--profile-surface) 70%, #fff1);
-  color: var(--profile-muted);
+  background: var(--paper);
+  color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.035em;
@@ -624,9 +521,8 @@ html[data-world] .floating-theme [data-slot='button'] {
 
 .world-label[data-active],
 .world-label[data-kind='hero'] {
-  border-color: #fff8;
-  background: #fff2;
-  color: var(--profile-foreground);
+  border-color: var(--ink-muted);
+  color: var(--ink);
 }
 
 .world-label[data-kind='hero'] {
@@ -637,7 +533,7 @@ html[data-world] .floating-theme [data-slot='button'] {
 .world-label[data-side='left'] {
   margin: 0.35rem 0 0 -0.45rem;
   translate: -100% 0;
-  color: var(--profile-muted);
+  color: var(--ink-muted);
 }
 
 .world-label[data-kind='star'] {
@@ -646,7 +542,7 @@ html[data-world] .floating-theme [data-slot='button'] {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--profile-foreground);
+  color: var(--ink);
   font-size: 0.7rem;
 }
 
@@ -655,16 +551,24 @@ html[data-world] .floating-theme [data-slot='button'] {
   font-size: 0.64rem;
 }
 
+.world-logo,
 .world-card,
 .world-chapters {
   opacity: 0;
   transition: opacity 0.35s;
 }
 
+.world-logo.is-shown,
 .world-card.is-shown,
 .world-chapters.is-shown {
   opacity: 1;
   pointer-events: auto;
+}
+
+.world-logo {
+  position: absolute;
+  top: calc((var(--header-height) - 2.75rem) / 2);
+  left: max(var(--page-gutter), calc((100% - 74rem) / 2));
 }
 
 .world-card {
@@ -675,9 +579,9 @@ html[data-world] .floating-theme [data-slot='button'] {
   max-height: calc(100svh - var(--header-height) - 3rem);
   overflow-y: auto;
   padding: 1.2rem 1.3rem;
-  border: 1px solid #fff3;
+  border: 1px solid var(--line-strong);
   border-radius: calc(var(--radius) * 1.5);
-  background: color-mix(in srgb, var(--profile-surface) 74%, transparent);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
   backdrop-filter: blur(10px);
 }
 
@@ -694,7 +598,7 @@ html[data-world] .floating-theme [data-slot='button'] {
 
 .world-meta,
 .world-aside {
-  color: var(--profile-muted);
+  color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.035em;
@@ -710,14 +614,14 @@ html[data-world] .floating-theme [data-slot='button'] {
 
 .world-subtitle {
   margin-top: 0.2rem;
-  color: var(--profile-muted);
+  color: var(--ink-muted);
   font-size: 0.9rem;
   line-height: 1.45;
 }
 
 .world-text {
   margin-top: 0.55rem;
-  color: var(--profile-muted);
+  color: var(--ink-muted);
   font-size: 0.88rem;
   line-height: 1.6;
 }
@@ -739,7 +643,7 @@ html[data-world] .floating-theme [data-slot='button'] {
 .world-aside {
   margin-top: 0.7rem;
   padding-top: 0.6rem;
-  border-top: 1px solid #fff3;
+  border-top: 1px solid var(--line-strong);
   line-height: 1.5;
 }
 
@@ -748,11 +652,11 @@ html[data-world] .floating-theme [data-slot='button'] {
   gap: 0.5rem;
   margin-top: 0.8rem;
   padding-top: 0.7rem;
-  border-top: 1px solid #fff3;
+  border-top: 1px solid var(--line-strong);
 }
 
 .world-facts dt {
-  color: var(--profile-muted);
+  color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.035em;
@@ -773,8 +677,8 @@ html[data-world] .floating-theme [data-slot='button'] {
 
 .world-tags li {
   padding: 0.2rem 0.55rem;
-  border: 1px solid #fff4;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
+  background: var(--tag-1);
   font-size: 0.8rem;
 }
 
@@ -783,15 +687,15 @@ html[data-world] .floating-theme [data-slot='button'] {
   gap: 0.45rem;
   margin-top: 0.8rem;
   padding-top: 0.7rem;
-  border-top: 1px solid #fff3;
-  color: var(--profile-muted);
+  border-top: 1px solid var(--line-strong);
+  color: var(--ink-muted);
   font-size: 0.8rem;
   line-height: 1.45;
 }
 
 .world-list strong {
   display: block;
-  color: var(--profile-foreground);
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -800,12 +704,6 @@ html[data-world] .floating-theme [data-slot='button'] {
   flex-wrap: wrap;
   gap: 0.45rem;
   margin-top: 0.9rem;
-}
-
-.world-card [data-slot='button'][data-variant='outline'] {
-  border-color: #fff5;
-  background: #fff1;
-  color: var(--profile-foreground);
 }
 
 .world-cv-link {
@@ -822,6 +720,10 @@ html[data-world] .floating-theme [data-slot='button'] {
 .world-chapters ol {
   display: grid;
   gap: 0.15rem;
+  /* Keeps the names readable where they lie over the globe's dots. */
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
 }
 
 .world-chapters a {
@@ -830,7 +732,7 @@ html[data-world] .floating-theme [data-slot='button'] {
   justify-content: flex-end;
   gap: 0.55rem;
   padding: 0.3rem 0;
-  color: #fffa;
+  color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.04em;
@@ -849,7 +751,7 @@ html[data-world] .floating-theme [data-slot='button'] {
 
 .world-chapters a:hover,
 .world-chapters a[aria-current] {
-  color: var(--profile-foreground);
+  color: var(--ink);
 }
 
 .world-chapters a[aria-current]::after {
@@ -933,9 +835,18 @@ html[data-world] .floating-theme [data-slot='button'] {
 }
 
 .skill-list [data-slot='badge'] {
+  border-radius: var(--radius-sm);
   height: auto;
   min-height: 1.55rem;
   white-space: normal;
+}
+
+.skill-grid > :nth-child(3n + 2) {
+  --secondary: var(--tag-2);
+}
+
+.skill-grid > :nth-child(3n) {
+  --secondary: var(--tag-3);
 }
 
 .credentials {
@@ -1071,13 +982,17 @@ html[data-world] .floating-theme [data-slot='button'] {
   .world-chapters ol {
     display: flex;
     gap: 0.35rem;
+    padding: 0;
+    border-radius: 0;
+    background: none;
     overflow-x: auto;
     scrollbar-width: none;
   }
 
   .world-chapters a {
     padding: 0.2rem 0.55rem;
-    border: 1px solid #fff3;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
     border-radius: 999px;
     white-space: nowrap;
   }
@@ -1087,8 +1002,8 @@ html[data-world] .floating-theme [data-slot='button'] {
   }
 
   .world-chapters a[aria-current] {
-    background: var(--profile-foreground);
-    color: var(--profile-surface);
+    background: var(--ink);
+    color: var(--surface);
   }
 
   .career-entry,

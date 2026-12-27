@@ -4,6 +4,7 @@ import { ArrowUpRight, FileText, Mail, MapPin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { clamp01 } from '@/globe/math'
 import { cn } from '@/lib/utils'
+import Logo from '../Logo'
 import { email } from '../portfolio'
 import { certificates, chapters, chapterStart, constellations, hero, journeyStops, steps } from './chapters'
 
@@ -187,8 +188,6 @@ export default function World() {
 
       setActive(Math.round(progress))
       setShown(grow > 0.85)
-      // Lets fixed controls outside the layer switch to colours that read on the globe.
-      document.documentElement.toggleAttribute('data-world', grow > 0.5)
     }
 
     function schedule() {
@@ -253,7 +252,6 @@ export default function World() {
       reduceMotion.removeEventListener('change', schedule)
       sceneRef.current?.dispose()
       sceneRef.current = null
-      document.documentElement.removeAttribute('data-world')
     }
   }, [])
 
@@ -286,6 +284,7 @@ export default function World() {
           }))}
           {certificates.satellites.map((name, index) => <span className="world-label" data-kind="satellite" key={`${name}-${index}`} ref={ref('satellites', index)}>{name}</span>)}
         </div>
+        <a className={cn('world-logo', shown && 'is-shown')} href="#" inert={!shown} aria-label="Yigit Bayraktaroglu, back to top"><Logo /></a>
         {step?.card && (
           <section className={cn('world-card', shown && 'is-shown')} key={active} inert={!shown} aria-label={chapters.find(({ id }) => id === activeChapter)?.label}>
             <CardBody card={step.card} index={active} />
