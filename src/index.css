@@ -204,13 +204,41 @@ button:focus-visible {
   width: fit-content;
   min-height: 2.75rem;
   align-items: center;
-  font-size: 1.6rem;
-  font-weight: 790;
-  letter-spacing: -0.09em;
 }
 
-.wordmark span {
-  color: var(--primary);
+/* Ink on light surfaces; on dark ones the lettering and the portrait's face turn to paper. */
+.logo {
+  --logo-ink: #161616;
+  --logo-paper: #f5f3ef;
+  display: block;
+  width: auto;
+  height: 2.75rem;
+  flex: none;
+}
+
+.logo path {
+  transition: fill 0.3s, stroke 0.3s;
+}
+
+.logo-ink,
+.logo-word {
+  fill: var(--logo-ink);
+}
+
+.logo-face {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 10;
+  stroke-linejoin: round;
+}
+
+.dark .logo-word {
+  fill: var(--logo-paper);
+}
+
+.dark .logo-face {
+  fill: var(--logo-paper);
+  stroke: var(--logo-paper);
 }
 
 .desktop-nav,
@@ -497,53 +525,6 @@ button:focus-visible {
 .career-entry:target {
   border-radius: var(--radius-sm);
   background-color: var(--accent);
-}
-
-.brand {
-  position: absolute;
-  z-index: 11;
-  top: 0;
-  left: 0;
-  color: var(--foreground);
-  text-decoration: none;
-}
-
-.brand[data-settled='true'] {
-  position: fixed;
-}
-
-.brand-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  line-height: 0.96;
-  letter-spacing: -0.067em;
-  white-space: nowrap;
-  transform-origin: 0 0;
-  transition: color 0.3s;
-  will-change: transform;
-}
-
-.brand-last,
-.brand-dot {
-  color: var(--primary);
-}
-
-.brand-dot {
-  position: absolute;
-  top: 0;
-}
-
-html.has-brand .hero h1 {
-  opacity: 0;
-}
-
-html[data-world] .brand-line {
-  color: var(--profile-foreground);
-}
-
-html[data-world] .brand-dot {
-  color: var(--profile-muted);
 }
 
 .floating-theme {
@@ -999,6 +980,7 @@ html[data-world] .floating-theme [data-slot='button'] {
   .hero {
     grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.6fr);
     gap: 1.5rem;
+  align-items: center;
   }
 
   .hero h1 {
@@ -1006,6 +988,12 @@ html[data-world] .floating-theme [data-slot='button'] {
   }
 
   .portfolio-section {
+.footer-owner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
     grid-template-columns: minmax(0, 1fr);
   }
 

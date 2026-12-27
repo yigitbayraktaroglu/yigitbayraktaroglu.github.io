@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu, Moon, Sun } from 'lucide-react'
 
+import Logo from './Logo'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -87,7 +88,7 @@ export default function SiteHeader({ links, homeHref = '#' }) {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
         <div className="page-width header-inner">
-          <a className="wordmark" href={homeHref} aria-label={homeHref === '#' ? 'Yigit Bayraktaroglu, back to top' : 'Yigit Bayraktaroglu, home'}>YB<span aria-hidden="true">.</span></a>
+          <a className="wordmark" href={homeHref} aria-label={homeHref === '#' ? 'Yigit Bayraktaroglu, back to top' : 'Yigit Bayraktaroglu, home'}><Logo /></a>
           <nav className="desktop-nav" aria-label="Portfolio sections">
             {links.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
           </nav>

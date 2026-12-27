@@ -1,4 +1,3 @@
-import Brand from './Brand'
 import Hero from './Hero'
 import ScrollCue from './ScrollCue'
 import SiteFooter from './SiteFooter'
@@ -8,7 +7,6 @@ import World from './world/World'
 export default function HomePage() {
   return (
     <>
-      <Brand />
       <div className="floating-theme"><ThemeButton /></div>
       <main className="page-width home" id="main-content" tabIndex={-1}>
         <Hero globeSlot />
