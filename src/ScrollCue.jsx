@@ -1,4 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { ArrowDown } from 'lucide-react'
+
+const CUE_HEIGHT = 65 // px, of the plain version
 
 // A quiet hint at the bottom of the first screen that the page goes on: the globe journey
 // starts below. It fades out as soon as the visitor starts scrolling.
@@ -13,13 +16,10 @@ export default function ScrollCue() {
       const panel = document.querySelector('.profile-panel')
       if (!cue) return
       // On short or narrow screens the profile card reaches the bottom edge; there the cue
-      // follows the page just below the card instead of sitting on top of it.
+      // becomes a solid pill floating over it, so it is always on the first screen.
       const below = panel ? panel.getBoundingClientRect().bottom + window.scrollY + 20 : 0
-      const fits = below + cue.offsetHeight + 16 <= window.innerHeight
-      const fadeFrom = fits ? 0 : Math.max(0, below + cue.offsetHeight - window.innerHeight) + window.innerHeight * 0.2
-      cue.style.top = fits ? '' : `${below - window.scrollY}px`
-      cue.toggleAttribute('data-inline', !fits)
-      const fade = Math.min(Math.max(window.scrollY - fadeFrom, 0) / (window.innerHeight * (fits ? 0.18 : 0.3)), 1)
+      cue.toggleAttribute('data-pill', below + CUE_HEIGHT + 16 > window.innerHeight)
+      const fade = Math.min(window.scrollY / (window.innerHeight * 0.18), 1)
       cue.style.opacity = String(1 - fade)
       cue.toggleAttribute('inert', fade >= 1)
     }
@@ -40,6 +40,7 @@ export default function ScrollCue() {
     <a className="scroll-cue" href="#summary" ref={ref}>
       <span className="scroll-cue-text">Scroll to start the journey</span>
       <span className="scroll-cue-track" aria-hidden="true"><span /></span>
+      <ArrowDown className="scroll-cue-arrow" aria-hidden="true" />
     </a>
   )
 }

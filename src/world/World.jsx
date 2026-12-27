@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, FileText, Mail, MapPin } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
-import { clamp01, easeInOut } from '@/globe/math'
+import { clamp01 } from '@/globe/math'
 import { cn } from '@/lib/utils'
 import { email } from '../portfolio'
 import { certificates, chapters, chapterStart, constellations, hero, journeyStops, steps } from './chapters'
 
 const STEP_SCROLL = 0.8 // of the viewport height per step
-const HOLD = 0.22 // share of each step's scroll during which the view holds still
+const FOLLOW_MS = 110 // time constant of the ease with which the globe follows the scroll
 const LAST = steps.length - 1
 
 const monthFormatter = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' })
@@ -130,6 +130,10 @@ export default function World() {
     const panel = slot?.closest('.profile-panel')
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0
+    // The globe follows the scroll position with a short ease, so wheel notches and
+    // uneven touch scrolling turn into a steady flight instead of jumps.
+    let followed = null
+    let lastTime = 0
 
     function measure() {
       const height = window.innerHeight
@@ -141,15 +145,24 @@ export default function World() {
       metrics.current = { stepScroll, end }
     }
 
-    function update() {
+    function update(now = performance.now()) {
+      cancelAnimationFrame(frame)
       frame = 0
       const { end } = metrics.current
       const width = window.innerWidth
       const height = window.innerHeight
-      const raw = clamp01(window.scrollY / end) * LAST
-      const index = Math.min(Math.floor(raw), LAST - 1)
-      const travel = clamp01((raw - index - HOLD) / (1 - 2 * HOLD))
-      const progress = index + (reduceMotion.matches ? Math.round(travel) : easeInOut(travel))
+      const target = Math.min(window.scrollY, end)
+      const dt = Math.min(now - lastTime, 100)
+      lastTime = now
+      if (followed === null || reduceMotion.matches || document.hidden) followed = target
+      else followed += (target - followed) * (1 - Math.exp(-dt / FOLLOW_MS))
+      if (Math.abs(target - followed) < 0.5) followed = target
+      else frame = requestAnimationFrame(update)
+      const raw = clamp01(followed / end) * LAST
+      // The flight keeps pace with the scroll throughout; it only starts gently out of the
+      // hero, reaching full speed by the first step.
+      const flight = raw < 1 ? raw * raw * (2 - raw) : raw
+      const progress = reduceMotion.matches ? Math.round(raw) : flight
 
       // Grow from the hero card's globe slot to the whole viewport.
       const grow = clamp01(progress)
@@ -183,6 +196,7 @@ export default function World() {
     }
 
     function onResize() {
+      followed = null
       measure()
       schedule()
     }
@@ -190,6 +204,7 @@ export default function World() {
     // Chapter links (#summary, #journey, …) scroll to their step.
     function scrollToChapter(id, smooth) {
       if (!(id in chapterStart)) return false
+      if (!smooth) followed = null
       window.scrollTo({ top: chapterStart[id] * metrics.current.stepScroll, behavior: smooth && !reduceMotion.matches ? 'smooth' : 'instant' })
       return true
     }

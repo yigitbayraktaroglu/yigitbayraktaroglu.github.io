@@ -50,6 +50,21 @@ const smoothstep = (edge0, edge1, x) => {
   return t * t * (3 - 2 * t)
 }
 const lerp = (a, b, t) => a + (b - a) * t
+// A smooth curve through one value per step that never overshoots them (monotone cubic), so
+// the camera passes each step without stopping or turning sharply.
+function track(values) {
+  const deltas = values.slice(1).map((value, i) => value - values[i])
+  const slopes = values.map((_, i) => {
+    const before = deltas[i - 1] ?? 0
+    const after = deltas[i] ?? 0
+    return before * after > 0 ? (2 * before * after) / (before + after) : 0
+  })
+  return (index, t) => {
+    const u = 1 - t
+    return values[index] * (1 + 2 * t) * u * u + slopes[index] * t * u * u
+      + values[index + 1] * t * t * (3 - 2 * t) - slopes[index + 1] * t * t * u
+  }
+}
 // 1 while progress is inside [from, to], easing in and out over `fade` steps.
 const window01 = (p, from, to, fade = 0.5) => smoothstep(from - fade, from - 0.1, p) * (1 - smoothstep(to + 0.1, to + fade, p))
 const activeAt = (p, step) => 1 - clamp01(Math.abs(p - step) * 1.6)
@@ -69,7 +84,7 @@ function beaconMaterial({ color, muted, pixelRatio, size = 40, star = false }) {
     transparent: true,
     depthWrite: false,
     depthTest: false,
-    blending: star ? AdditiveBlending : undefined,
+    ...(star && { blending: AdditiveBlending }),
     uniforms: {
       uColor: { value: color },
       uMuted: { value: muted },
@@ -164,7 +179,7 @@ export function createWorldScene(host, labels) {
   const landColor = new Color(styles.getPropertyValue('--profile-muted').trim() || '#dee1ff')
   const accentColor = new Color(styles.getPropertyValue('--profile-foreground').trim() || '#ffffff')
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
-  const pixelRatio = Math.min(window.devicePixelRatio, 1.75)
+  const pixelRatio = Math.min(window.devicePixelRatio, 1.5)
 
   renderer.setPixelRatio(pixelRatio)
   renderer.domElement.setAttribute('aria-hidden', 'true')
@@ -351,10 +366,19 @@ export function createWorldScene(host, labels) {
     return { x: ((projected.x + 1) / 2) * width, y: ((1 - projected.y) / 2) * height, behind }
   }
 
+  // Labels are moved every frame: only touch the styles that changed, and leave hidden
+  // ones where they are. (Browsers normalise style values, so compare with our own copy.)
+  const placed = new WeakMap()
   function place(element, { x, y }, opacity) {
     if (!element) return
-    element.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`
-    element.style.opacity = opacity.toFixed(2)
+    const last = placed.get(element) ?? {}
+    const nextOpacity = opacity.toFixed(2)
+    if (last.opacity !== nextOpacity) element.style.opacity = last.opacity = nextOpacity
+    if (nextOpacity !== '0.00') {
+      const transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`
+      if (last.transform !== transform) element.style.transform = last.transform = transform
+    }
+    placed.set(element, last)
   }
 
   function placeLabels(p, grow, regionOpacity) {
@@ -402,6 +426,18 @@ export function createWorldScene(host, labels) {
     return view.fixedShift || wide ? view.altitude : view.altitude * (1 + 0.6 * smoothstep(0.8, 2.5, view.altitude))
   }
 
+  let path = null
+  function layoutPath() {
+    const views = steps.map((step) => step.view)
+    path = {
+      lat: track(views.map((view) => view.lat)),
+      lon: track(views.map((view) => view.lon)),
+      logAltitude: track(views.map((view) => Math.log(altitudeOf(view)))),
+      shiftX: track(views.map((view) => shiftOf(view).shiftX)),
+      shiftY: track(views.map((view) => shiftOf(view).shiftY)),
+    }
+  }
+
   function frameCamera(p, time) {
     const last = steps.length - 1
     const clamped = Math.min(Math.max(p, 0), last)
@@ -410,12 +446,12 @@ export function createWorldScene(host, labels) {
     const from = steps[index].view
     const to = steps[index + 1].view
     const angle = toVector(from).angleTo(toVector(to))
-    const altitude = Math.exp(lerp(Math.log(altitudeOf(from)), Math.log(altitudeOf(to)), t)) + angle * FLIGHT_CLIMB * Math.sin(Math.PI * t)
+    const altitude = Math.exp(path.logAltitude(index, t)) + angle * FLIGHT_CLIMB * Math.sin(Math.PI * t) ** 2
     const grow = clamp01(p)
     const sway = reduceMotion.matches ? 0 : Math.sin(time * 0.18) * 0.16 * (1 - grow)
 
-    tilt.rotation.x = lerp(from.lat, to.lat, t) * DEG
-    spin.rotation.y = -lerp(from.lon, to.lon, t) * DEG + sway
+    tilt.rotation.x = path.lat(index, t) * DEG
+    spin.rotation.y = -path.lon(index, t) * DEG + sway
     const pitch = MAX_PITCH * smoothstep(0.4, 0.08, altitude)
     camera.position.set(0, -Math.sin(pitch) * altitude, 1 + Math.cos(pitch) * altitude)
     camera.lookAt(cameraTarget)
@@ -425,8 +461,8 @@ export function createWorldScene(host, labels) {
     // The frame is the part of the viewport the scene is composed for; shift moves the
     // focused place off its centre. The canvas itself always covers the whole viewport.
     const { x, y, width: fw, height: fh } = state.frame
-    const shiftX = lerp(shiftOf(from).shiftX, shiftOf(to).shiftX, t)
-    const shiftY = lerp(shiftOf(from).shiftY, shiftOf(to).shiftY, t)
+    const shiftX = path.shiftX(index, t)
+    const shiftY = path.shiftY(index, t)
     camera.aspect = fw / fh
     camera.setViewOffset(fw, fh, -x - shiftX * fw, -y + shiftY * fh, width, height)
     camera.updateProjectionMatrix()
@@ -512,6 +548,7 @@ export function createWorldScene(host, labels) {
     if (nextWide !== wide) {
       wide = nextWide
       layoutConstellations(wide)
+      layoutPath()
     }
   }
 

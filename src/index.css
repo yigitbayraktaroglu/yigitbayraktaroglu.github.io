@@ -380,12 +380,41 @@ button:focus-visible {
   animation: scroll-cue-in 0.8s 0.9s both ease-out;
 }
 
-.scroll-cue[data-inline] {
-  bottom: auto;
-}
-
 .scroll-cue:hover {
   color: var(--primary);
+}
+
+.scroll-cue-arrow {
+  display: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  animation: scroll-cue-arrow 1.6s infinite ease-in-out;
+}
+
+.scroll-cue[data-pill] {
+  flex-direction: row;
+  min-height: 3rem;
+  padding-inline: 1.25rem 1rem;
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow: 0 0.5rem 1.75rem #0006;
+  color: var(--primary-foreground);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  animation-delay: 0.2s;
+}
+
+.scroll-cue[data-pill] .scroll-cue-arrow {
+  display: block;
+}
+
+.scroll-cue[data-pill] .scroll-cue-track {
+  display: none;
+}
+
+@keyframes scroll-cue-arrow {
+  50% { transform: translateY(0.25rem); }
 }
 
 .scroll-cue-track {
@@ -420,6 +449,7 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-cue,
+  .scroll-cue-arrow,
   .scroll-cue-track span {
     animation: none;
   }
@@ -583,8 +613,7 @@ html[data-world] .floating-theme [data-slot='button'] {
   padding: 0.12rem 0.45rem;
   border: 1px solid #fff3;
   border-radius: 999px;
-  background: #fff1;
-  backdrop-filter: blur(4px);
+  background: color-mix(in srgb, var(--profile-surface) 70%, #fff1);
   color: var(--profile-muted);
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -617,7 +646,6 @@ html[data-world] .floating-theme [data-slot='button'] {
   padding: 0;
   border: 0;
   background: none;
-  backdrop-filter: none;
   color: var(--profile-foreground);
   font-size: 0.7rem;
 }
@@ -952,11 +980,18 @@ html[data-world] .floating-theme [data-slot='button'] {
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 0.45rem 1rem;
   padding-block: 1.7rem;
   color: var(--muted-foreground);
   font-size: 0.84rem;
+}
+
+.footer-owner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .site-footer a {
@@ -980,7 +1015,6 @@ html[data-world] .floating-theme [data-slot='button'] {
   .hero {
     grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.6fr);
     gap: 1.5rem;
-  align-items: center;
   }
 
   .hero h1 {
@@ -988,12 +1022,6 @@ html[data-world] .floating-theme [data-slot='button'] {
   }
 
   .portfolio-section {
-.footer-owner {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
     grid-template-columns: minmax(0, 1fr);
   }
 
