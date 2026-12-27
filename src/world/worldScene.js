@@ -1,9 +1,9 @@
 import {
-  AdditiveBlending,
   BufferGeometry,
   Color,
   Float32BufferAttribute,
   Group,
+  LinearSRGBColorSpace,
   Mesh,
   PerspectiveCamera,
   Points,
@@ -79,15 +79,15 @@ function localFrame(lat, lon) {
 
 // Glowing sprites for places, satellites and stars. aStep is the progress at which one is
 // in focus; aReveal the progress from which it shows at all.
-function beaconMaterial({ color, muted, pixelRatio, size = 40, star = false }) {
+function beaconMaterial({ color, muted, glow, pixelRatio, size = 40, star = false }) {
   return new ShaderMaterial({
     transparent: true,
     depthWrite: false,
     depthTest: false,
-    ...(star && { blending: AdditiveBlending }),
     uniforms: {
       uColor: { value: color },
       uMuted: { value: muted },
+      uGlow: glow,
       uProgress: { value: 0 },
       uTime: { value: 0 },
       uOpacity: { value: 1 },
@@ -114,6 +114,7 @@ function beaconMaterial({ color, muted, pixelRatio, size = 40, star = false }) {
     fragmentShader: star
       ? /* glsl */ `
         uniform vec3 uColor;
+        uniform float uGlow;
         uniform float uOpacity;
         varying float vReveal;
         varying float vActive;
@@ -121,7 +122,7 @@ function beaconMaterial({ color, muted, pixelRatio, size = 40, star = false }) {
           float d = length(gl_PointCoord - 0.5);
           float size = 0.05 + 0.035 * vActive;
           float core = smoothstep(size, size * 0.4, d);
-          float glow = smoothstep(0.5, 0.0, d) * (0.12 + 0.35 * vActive);
+          float glow = smoothstep(0.5, 0.0, d) * (0.12 + 0.35 * vActive) * uGlow;
           float alpha = (core + glow) * vReveal * uOpacity * (0.45 + 0.55 * vActive);
           if (alpha < 0.01) discard;
           gl_FragColor = vec4(uColor, alpha);
@@ -175,9 +176,11 @@ export function createWorldScene(host, labels) {
     return null
   }
 
-  const styles = getComputedStyle(host)
-  const landColor = new Color(styles.getPropertyValue('--profile-muted').trim() || '#dee1ff')
-  const accentColor = new Color(styles.getPropertyValue('--profile-foreground').trim() || '#ffffff')
+  // Colours come from palette.css and change with the theme. The shaders here write them out
+  // as they are, while three's line materials convert from linear, so lines keep their own.
+  const landColor = new Color()
+  const accentColor = new Color()
+  const glow = { value: 1 }
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
   const pixelRatio = Math.min(window.devicePixelRatio, 1.5)
 
@@ -194,7 +197,9 @@ export function createWorldScene(host, labels) {
 
   const lineMaterials = []
   const makeLineMaterial = (options) => {
-    const material = new LineMaterial({ color: accentColor, transparent: true, depthTest: false, ...options })
+    const { muted = false, ...rest } = options
+    const material = new LineMaterial({ transparent: true, depthTest: false, ...rest })
+    material.userData.muted = muted
     lineMaterials.push(material)
     return material
   }
@@ -219,8 +224,7 @@ export function createWorldScene(host, labels) {
     new ShaderMaterial({
       transparent: true,
       depthWrite: false,
-      blending: AdditiveBlending,
-      uniforms: { uColor: { value: landColor } },
+      uniforms: { uColor: { value: landColor }, uGlow: glow },
       vertexShader: /* glsl */ `
         varying float vRim;
         void main() {
@@ -230,8 +234,9 @@ export function createWorldScene(host, labels) {
         }`,
       fragmentShader: /* glsl */ `
         uniform vec3 uColor;
+        uniform float uGlow;
         varying float vRim;
-        void main() { gl_FragColor = vec4(uColor, pow(vRim, 3.0) * 0.4); }`,
+        void main() { gl_FragColor = vec4(uColor, pow(vRim, 3.0) * 0.4 * uGlow); }`,
     }),
   )
   spin.add(rim)
@@ -251,7 +256,7 @@ export function createWorldScene(host, labels) {
   const heroArc = line(arcCurve(hero.cities[0], hero.cities[1], 0.32, ARC_SAMPLES).getPoints(ARC_SAMPLES), heroMaterial)
   spin.add(heroArc)
   const heroCityPositions = hero.cities.map((city) => toVector(city))
-  const heroBeaconMaterial = beaconMaterial({ color: accentColor, muted: landColor, pixelRatio, size: 30 })
+  const heroBeaconMaterial = beaconMaterial({ color: accentColor, muted: landColor, glow, pixelRatio, size: 30 })
   spin.add(beacons(heroCityPositions, [0, 0], [-1, -1], heroBeaconMaterial))
 
   // Journey -------------------------------------------------------------------------------
@@ -263,7 +268,7 @@ export function createWorldScene(host, labels) {
     spin.add(mesh)
     return { mesh, from: stopSteps[index] }
   })
-  const stopMaterial = beaconMaterial({ color: accentColor, muted: landColor, pixelRatio })
+  const stopMaterial = beaconMaterial({ color: accentColor, muted: landColor, glow, pixelRatio })
   spin.add(beacons(stopPositions, stopSteps, stopSteps, stopMaterial))
 
   // Skills as constellations ----------------------------------------------------------
@@ -273,13 +278,13 @@ export function createWorldScene(host, labels) {
   starGeometry.setAttribute('position', new Float32BufferAttribute(new Float32Array(starCount * 3), 3))
   starGeometry.setAttribute('aStep', new Float32BufferAttribute(constellations.flatMap((group, g) => group.stars.map(() => skillSteps[g])), 1))
   starGeometry.setAttribute('aReveal', new Float32BufferAttribute(constellations.flatMap((group, g) => group.stars.map(() => skillSteps[g])), 1))
-  const starMaterial = beaconMaterial({ color: accentColor, muted: landColor, pixelRatio, size: 34, star: true })
+  const starMaterial = beaconMaterial({ color: accentColor, muted: landColor, glow, pixelRatio, size: 34, star: true })
   const stars = new Points(starGeometry, starMaterial)
   stars.renderOrder = 3
   spin.add(stars)
   const starPositions = Array.from({ length: starCount }, () => new Vector3())
   const constellationLines = constellations.map(() => {
-    const material = makeLineMaterial({ color: landColor, linewidth: 1, opacity: 0 })
+    const material = makeLineMaterial({ muted: true, linewidth: 1, opacity: 0 })
     const mesh = new LineSegments2(new LineSegmentsGeometry(), material)
     mesh.renderOrder = 2
     spin.add(mesh)
@@ -317,7 +322,7 @@ export function createWorldScene(host, labels) {
   const ringU = new Vector3().crossVectors(ringNormal, new Vector3(0, 0, 1)).normalize()
   const ringV = new Vector3().crossVectors(ringNormal, ringU)
   const ringPoint = (angle, radius = RING_RADIUS) => ringU.clone().multiplyScalar(Math.cos(angle) * radius).addScaledVector(ringV, Math.sin(angle) * radius)
-  const ringMaterial = makeLineMaterial({ color: landColor, linewidth: 1, opacity: 0 })
+  const ringMaterial = makeLineMaterial({ muted: true, linewidth: 1, opacity: 0 })
   const ring = line(Array.from({ length: 129 }, (_, i) => ringPoint((i / 128) * Math.PI * 2)), ringMaterial)
   spin.add(ring)
   const satelliteCount = certificates.satellites.length
@@ -325,7 +330,7 @@ export function createWorldScene(host, labels) {
   satelliteGeometry.setAttribute('position', new Float32BufferAttribute(new Float32Array(satelliteCount * 3), 3))
   satelliteGeometry.setAttribute('aStep', new Float32BufferAttribute(Array(satelliteCount).fill(certificateStep), 1))
   satelliteGeometry.setAttribute('aReveal', new Float32BufferAttribute(Array(satelliteCount).fill(certificateStep), 1))
-  const satelliteMaterial = beaconMaterial({ color: accentColor, muted: landColor, pixelRatio, size: 30 })
+  const satelliteMaterial = beaconMaterial({ color: accentColor, muted: landColor, glow, pixelRatio, size: 30 })
   const satellites = new Points(satelliteGeometry, satelliteMaterial)
   satellites.renderOrder = 3
   spin.add(satellites)
@@ -342,10 +347,10 @@ export function createWorldScene(host, labels) {
   const finaleMaterial = makeLineMaterial({ linewidth: 1.6, opacity: 0 })
   const finaleArc = line(finaleCurve.getPoints(ARC_SAMPLES), finaleMaterial)
   spin.add(finaleArc)
-  const pulseMaterial = beaconMaterial({ color: accentColor, muted: landColor, pixelRatio, size: 30, star: true })
+  const pulseMaterial = beaconMaterial({ color: accentColor, muted: landColor, glow, pixelRatio, size: 30, star: true })
   const pulses = beacons([new Vector3(), new Vector3()], [finaleStep, finaleStep], [finaleStep, finaleStep], pulseMaterial)
   spin.add(pulses)
-  const finaleBeaconMaterial = beaconMaterial({ color: accentColor, muted: landColor, pixelRatio, size: 30 })
+  const finaleBeaconMaterial = beaconMaterial({ color: accentColor, muted: landColor, glow, pixelRatio, size: 30 })
   spin.add(beacons(heroCityPositions, [finaleStep, finaleStep], [finaleStep, finaleStep], finaleBeaconMaterial))
 
   // Labels ------------------------------------------------------------------------------
@@ -562,9 +567,23 @@ export function createWorldScene(host, labels) {
     }
   }
 
+  function applyColors() {
+    const styles = getComputedStyle(host)
+    const dots = styles.getPropertyValue('--globe-dots').trim()
+    const accent = styles.getPropertyValue('--globe-accent').trim()
+    landColor.setStyle(dots, LinearSRGBColorSpace)
+    accentColor.setStyle(accent, LinearSRGBColorSpace)
+    glow.value = parseFloat(styles.getPropertyValue('--globe-glow'))
+    lineMaterials.forEach((material) => material.color.setStyle(material.userData.muted ? dots : accent))
+    wake()
+  }
+  const themeObserver = new MutationObserver(applyColors)
+  themeObserver.observe(document.documentElement, { attributeFilter: ['class'] })
+
   window.addEventListener('resize', resize)
   reduceMotion.addEventListener('change', wake)
   resize()
+  applyColors()
 
   return {
     update(progress, rect) {
@@ -581,6 +600,7 @@ export function createWorldScene(host, labels) {
       cancelAnimationFrame(frame)
       window.removeEventListener('resize', resize)
       reduceMotion.removeEventListener('change', wake)
+      themeObserver.disconnect()
       scene.traverse((object) => {
         object.geometry?.dispose()
         object.material?.dispose()

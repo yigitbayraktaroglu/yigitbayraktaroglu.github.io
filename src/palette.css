@@ -1,0 +1,63 @@
+/* Every colour of the site lives here: change a value and the pages, the logo and the
+   globe all follow. Use plain hex values, because the globe (WebGL) reads some of them too. */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --paper: #ffffff; /* page background, cards */
+  --surface: #f5f3ef; /* globe, profile card, hover states */
+
+  /* Text and lines */
+  --ink: #161616; /* text, main buttons */
+  --ink-muted: #65625c; /* secondary text */
+  --on-ink: #ffffff; /* text on main buttons */
+  --line: #e6e3dd; /* borders on paper */
+  --line-strong: #d3cfc6; /* borders on the surface colour */
+
+  /* The one accent: links, focus rings, reading progress */
+  --link: #0b6e99;
+  --danger: #c4362f;
+
+  /* Tag backgrounds, one per skill group */
+  --tag-1: #efeeeb;
+  --tag-2: #f6ead9;
+  --tag-3: #e1eef5;
+
+  /* Globe */
+  --globe-dots: #57534b; /* land, quiet stars and orbits */
+  --globe-accent: #161616; /* routes, places, highlights */
+  --globe-glow: 0.3; /* 0–1: halos around stars and the globe's rim */
+
+  /* Logo: ink lines, and paper for the face and lettering in the dark theme */
+  --logo-ink: #161616;
+  --logo-paper: #f5f3ef;
+
+  --shadow: #0000002e;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --paper: #191919;
+  --surface: #202020;
+
+  --ink: #f5f3ef;
+  --ink-muted: #a8a59f;
+  --on-ink: #161616;
+  --line: #2f2f2f;
+  --line-strong: #3d3c3a;
+
+  --link: #6cb6d9;
+  --danger: #ef7a72;
+
+  --tag-1: #2f2e2c;
+  --tag-2: #40352a;
+  --tag-3: #243642;
+
+  --globe-dots: #b8b4ac;
+  --globe-accent: #f5f3ef;
+  --globe-glow: 0.8;
+
+  --shadow: #00000080;
+}
